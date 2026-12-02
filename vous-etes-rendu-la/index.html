@@ -94,11 +94,11 @@
   }
   .paire { display: grid; gap: 14px; }
   .paire h3 { margin: 0; font-size: 15px; font-weight: 500; color: var(--encre-2); letter-spacing: .02em; }
-  .colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
-  @media (max-width: 720px) { .colonnes { grid-template-columns: minmax(0, 1fr); gap: 56px; } }
-  .colonnes .grille { justify-content: flex-start; gap: 24px; flex-wrap: nowrap; }
-  .colonnes figure { width: min(100%, calc((100vh - 170px) * 9 / 16 * .62)); }
-  @media (max-width: 720px) { .colonnes figure { width: calc(50% - 12px); } }
+  .colonnes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .colonnes .paire h3 { text-align: center; }
+  .colonnes .grille { justify-content: center; gap: 32px 48px; flex-wrap: nowrap; }
+  .colonnes figure { width: min(calc(50% - 24px), calc((100vh - 190px) * 9 / 16)); width: min(calc(50% - 24px), calc((100svh - 190px) * 9 / 16)); }
+  @media (max-width: 720px) { .colonnes { gap: 40px; } .colonnes .grille { gap: 16px; } .colonnes figure { width: calc(50% - 8px); } }
 </style>
 </head>
 <body>
@@ -106,11 +106,11 @@
   <header>
     <div class="surtitre">Simon Lafrenière · Campagne verticale</div>
     <h1>Vous êtes rendu là</h1>
-    <p class="intro">Deux histoires : la maison devenue trop petite et la maison devenue trop grande. Chaque film existe en trois montages, avec la voix, la narration écrite à l'écran et une marge libre en bas pour les réseaux sociaux.</p>
+    <p class="intro">Deux histoires : la maison devenue trop petite et la maison devenue trop grande. Chaque film a la voix, la narration écrite à l’écran et une marge libre en bas pour les réseaux sociaux, avec ou sans trame au piano.</p>
     <div class="fiche">
       <span><b>Format</b> 1080 × 1920, 9:16</span>
-      <span><b>Durée</b> 13 s</span>
-      <span><b>Son</b> voix, avec ou sans trame au piano</span>
+      <span><b>Durée</b> 13 s (trop petite), 15 s (trop grande)</span>
+      <span><b>Son</b> voix finale, avec ou sans trame au piano</span>
     </div>
   </header>
 
@@ -118,7 +118,7 @@
     <div class="tete">
       <div>
         <div class="numero">01 · Vidéos</div>
-        <h2 id="s-maison">La maison en premier</h2>
+        <h2 id="s-maison">Avec la voix</h2>
       </div>
       <div class="texte"><p>On ouvre sur la maison dessinée avec la question, puis on raconte l'histoire jusqu'à la chute. « Avec trame » ajoute le piano sous la voix ; « sans trame » garde seulement les sons d'ambiance.</p></div>
     </div>
@@ -141,87 +141,11 @@
         <div class="grille">
         <figure>
           <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/maison-grande.jpg" src="medias/maison-grande-voix-trame.mp4"></video>
-          <figcaption><span class="titre">Avec trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
+          <figcaption><span class="titre">Avec trame <span class="detail">0:15</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
         </figure>
         <figure>
           <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/maison-grande.jpg" src="medias/maison-grande-voix-sans-trame.mp4"></video>
-          <figcaption><span class="titre">Sans trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
-        </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="s-punch">
-    <div class="tete">
-      <div>
-        <div class="numero">02 · Vidéos</div>
-        <h2 id="s-punch">La chute en premier</h2>
-      </div>
-      <div class="texte"><p>On ouvre sur l'image finale avec la question, la gomme l'efface, puis on raconte comment ils en sont arrivés là. Même voix, mêmes deux options de son.</p></div>
-    </div>
-    <div class="colonnes">
-      <div class="paire">
-        <h3>Trop petite</h3>
-        <div class="grille">
-        <figure>
-          <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/punch-petite.jpg" src="medias/punch-petite-trame.mp4"></video>
-          <figcaption><span class="titre">Avec trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
-        </figure>
-        <figure>
-          <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/punch-petite.jpg" src="medias/punch-petite-sans-trame.mp4"></video>
-          <figcaption><span class="titre">Sans trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
-        </figure>
-        </div>
-      </div>
-      <div class="paire">
-        <h3>Trop grande</h3>
-        <div class="grille">
-        <figure>
-          <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/punch-grande.jpg" src="medias/punch-grande-trame.mp4"></video>
-          <figcaption><span class="titre">Avec trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
-        </figure>
-        <figure>
-          <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/punch-grande.jpg" src="medias/punch-grande-sans-trame.mp4"></video>
-          <figcaption><span class="titre">Sans trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
-        </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="s-direct">
-    <div class="tete">
-      <div>
-        <div class="numero">03 · Vidéos</div>
-        <h2 id="s-direct">Directement dans l’histoire</h2>
-      </div>
-      <div class="texte"><p>Ni maison ni chute au début : la première scène se dessine dès la première image, sous la question. Même voix, mêmes deux options de son.</p></div>
-    </div>
-    <div class="colonnes">
-      <div class="paire">
-        <h3>Trop petite</h3>
-        <div class="grille">
-        <figure>
-          <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/direct-petite.jpg" src="medias/direct-petite-trame.mp4"></video>
-          <figcaption><span class="titre">Avec trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
-        </figure>
-        <figure>
-          <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/direct-petite.jpg" src="medias/direct-petite-sans-trame.mp4"></video>
-          <figcaption><span class="titre">Sans trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
-        </figure>
-        </div>
-      </div>
-      <div class="paire">
-        <h3>Trop grande</h3>
-        <div class="grille">
-        <figure>
-          <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/direct-grande.jpg" src="medias/direct-grande-trame.mp4"></video>
-          <figcaption><span class="titre">Avec trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
-        </figure>
-        <figure>
-          <video class="media" controls controlslist="nofullscreen noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="medias/direct-grande.jpg" src="medias/direct-grande-sans-trame.mp4"></video>
-          <figcaption><span class="titre">Sans trame <span class="detail">0:13</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
+          <figcaption><span class="titre">Sans trame <span class="detail">0:15</span></span><span class="actions"><button class="bouton agrandir" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> En grand</button></span></figcaption>
         </figure>
         </div>
       </div>
@@ -231,7 +155,7 @@
   <section aria-labelledby="s-statiques">
     <div class="tete">
       <div>
-        <div class="numero">04 · Statiques</div>
+        <div class="numero">02 · Statiques</div>
         <h2 id="s-statiques">Pubs statiques</h2>
       </div>
       <div class="texte"><p>Le même message en une image : l'accroche, l'illustration tirée du film, le logo et le slogan, sur le fond beige de la marque.</p></div>
